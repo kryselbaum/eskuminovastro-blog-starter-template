@@ -1,0 +1,95 @@
+---
+// Página que piden App Store y Google Play para el juego. No está en el menú.
+// Va sin cabecera, pie ni WhatsApp del estudio: el juego no promociona servicios
+// (cuenta para la pregunta «¿eres comerciante?» de las tiendas en la UE).
+// El mismo texto, más corto, está dentro del juego: asturias-app, src/i18n/translations.ts, claves privacy*.
+import "../../styles/global.css";
+import { CONTACT_EMAIL, SITE_URL } from "../../consts";
+
+const GAME = "Asturianmente";
+const DATE = { es: "24 de diciembre de 2026", en: "24 December 2026", ru: "24 декабря 2026 года" };
+const mail = `mailto:${CONTACT_EMAIL}`;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="theme-color" content="#faf9f7" />
+		<title>{`Privacidad del juego ${GAME}`}</title>
+		<meta name="description" content={`El juego ${GAME} para iPhone y Android no recoge ningún dato.`} />
+		<link rel="canonical" href={`${SITE_URL}/legal/juego-privacidad`} />
+	</head>
+	<body>
+		<main id="main" class="section section--tight">
+			<div class="narrow prose">
+				<h1>Privacidad del juego {GAME}</h1>
+				<p class="muted">En vigor desde el {DATE.es}. <a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
+
+				<p><strong>El juego no recoge ningún dato.</strong> No hay registro, publicidad, compras ni estadísticas de uso, y no envía nada por internet.</p>
+
+				<p><strong>Responsable:</strong> Victor Kuminov · <a href={mail}>{CONTACT_EMAIL}</a></p>
+
+				<h3>¿Qué se guarda en el móvil?</h3>
+				<p>
+					Tus récords, los niveles abiertos y los ajustes: idioma, sonido, vibración y sensibilidad. Se quedan en el
+					móvil, y en su copia de seguridad si la tienes activada. Al borrar el juego, se borran del móvil.
+				</p>
+
+				<h3>¿Para qué pide el movimiento?</h3>
+				<p>Solo para mover el vaso cuando inclinas el móvil. Las lecturas del sensor no se guardan ni se envían.</p>
+
+				<h3>¿Y el botón «Compartir»?</h3>
+				<p>Abre el menú de tu móvil. Tú eliges si envías el resultado y a quién.</p>
+
+				<h3>Menores</h3>
+				<p>El juego no recoge datos de nadie, tampoco de menores.</p>
+
+				<h3>Cambios y dudas</h3>
+				<p>
+					Si algo cambia, aparecerá en esta página antes de que salga la nueva versión. Para cualquier duda, escribe a <a
+						href={mail}>{CONTACT_EMAIL}</a
+					>.
+				</p>
+
+				<hr />
+
+				<div lang="en">
+					<h2 id="en">{GAME}: privacy policy</h2>
+					<p class="muted">Effective {DATE.en}</p>
+					<p><strong>The game does not collect any data.</strong> There is no sign-up, no ads, no purchases and no analytics, and it sends nothing over the internet.</p>
+					<p><strong>Developer:</strong> Victor Kuminov · <a href={mail}>{CONTACT_EMAIL}</a></p>
+					<p>
+						<strong>Stored on the phone:</strong> your scores, unlocked levels and settings (language, sound, vibration,
+						sensitivity). They stay on the phone, and in its backup if you have backups turned on. When you delete the game, they are
+						deleted from the phone.
+					</p>
+					<p><strong>Motion sensor:</strong> used only to move the glass when you tilt the phone. Its readings are neither stored nor sent.</p>
+					<p><strong>Share button:</strong> it opens your phone's own menu. Whether to send the result, and to whom, is up to you.</p>
+					<p><strong>Children:</strong> the game does not collect data from anyone, including children.</p>
+					<p><strong>Changes and questions:</strong> any change will appear on this page before the new version comes out. Write to <a href={mail}>{CONTACT_EMAIL}</a>.</p>
+				</div>
+
+				<hr />
+
+				<div lang="ru">
+					<h2 id="ru">{GAME}: личные данные</h2>
+					<p class="muted">Действует с {DATE.ru}</p>
+					<p><strong>Игра не собирает никаких данных.</strong> В ней нет регистрации, рекламы, покупок и аналитики, и она ничего не отправляет через интернет.</p>
+					<p><strong>Разработчик:</strong> Виктор Куминов · <a href={mail}>{CONTACT_EMAIL}</a></p>
+					<p>
+						<strong>Что хранится на телефоне:</strong> рекорды, открытые уровни и настройки (язык, звук, вибрация,
+						чувствительность). Они остаются на телефоне, а если включено резервное копирование, то и в копии. Удалите игру, и с
+						телефона они исчезнут.
+					</p>
+					<p><strong>Датчик движения</strong> нужен только для того, чтобы двигать стакан, когда вы наклоняете телефон. Его показания не сохраняются и никуда не уходят.</p>
+					<p><strong>Кнопка «Поделиться»</strong> открывает меню телефона: отправлять ли результат и кому, решаете вы.</p>
+					<p><strong>Дети:</strong> игра не собирает данные ни о ком, в том числе о детях.</p>
+					<p><strong>Изменения и вопросы:</strong> если что-то поменяется, это появится на этой странице до выхода новой версии. Пишите на <a href={mail}>{CONTACT_EMAIL}</a>.</p>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
